@@ -120,15 +120,15 @@
     <div class="cols">
       <div style="max-width:380px;display:flex;flex-direction:column;gap:16px">
         <a class="brand" href="index.html" style="color:#fff">${markSVG('#F5C6D6', '#0C2318', 20)}<span class="brand-word" style="font-size:24px">Mad Square</span></a>
-        <p style="margin:0;font-size:15px">Madison Square Park, sold piece by piece by the people in it. Nothing is actually for sale.</p>
+        <p style="margin:0;font-size:15px">Madison Square Park, sold piece by piece by the people in it.</p>
       </div>
       <div class="footer-links">
         <nav aria-label="Shop links"><strong>Shop</strong><a href="shop.html">All listings</a><a href="corner.html">Corners</a><a href="sound-map.html">Sound map</a><a href="bag.html">Your bag</a></nav>
         <nav aria-label="Help links"><strong>Help</strong><a href="shipping.html">Shipping and pickup</a><a href="returns.html">Returns</a><a href="faq.html">Questions</a><a href="terms.html">Terms and privacy</a></nav>
-        <nav aria-label="Project links"><strong>Project</strong><a href="about.html">About</a><a href="on-screen.html">On screen</a><a href="sudoku.html">Shade Sudoku</a></nav>
+        <nav aria-label="More from Mad Square"><strong>Explore</strong><a href="about.html">About</a><a href="on-screen.html">On screen</a><a href="sudoku.html">Shade Sudoku</a></nav>
       </div>
     </div>
-    <p class="legal">Mad Square is an independent art project by Cara Kwon. It isn't affiliated with Madison Square Park, its conservancy or the City of New York.</p>
+    <p class="legal">© 2026 Mad Square. Independently run in New York.</p>
   </div>
 </footer>`;
   }

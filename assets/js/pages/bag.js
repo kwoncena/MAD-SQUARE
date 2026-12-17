@@ -45,7 +45,7 @@
   function showCheckout(pickups) {
     main.innerHTML = `<form id="checkout" style="max-width:640px;display:flex;flex-direction:column;gap:26px" novalidate>
       <h1 style="font-size:clamp(44px,5vw,64px)">Check out</h1>
-      <p style="margin:0;background:var(--fog);border-radius:14px;padding:16px 18px;color:var(--ink-soft)">We never ask for card details, and nothing you type here is saved.</p>
+      <p style="margin:0;background:var(--fog);border-radius:14px;padding:16px 18px;color:var(--ink-soft)">Mad Square doesn't take cards, and nothing you type here is saved.</p>
       <label class="field">Name for your receipt<input type="text" id="name" autocomplete="off" placeholder="Anything you like"></label>
       <label class="field">Pickup corner<select id="corner">${pickups.concat(['Oval Lawn', 'Dog Run', 'The Fountain', 'Shake Shack'].filter((x) => !pickups.includes(x))).map((x) => `<option>${esc(x)}</option>`).join('')}</select></label>
       <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px"><legend style="font-weight:600;font-size:15px;margin-bottom:10px">Pay with</legend>
@@ -74,7 +74,7 @@
     main.innerHTML = `<div style="max-width:720px;display:flex;flex-direction:column;gap:24px">
       ${window.MSite.markSVG('#F5C6D6', '#FFFFFF', 44)}
       <h1 style="font-size:clamp(52px,6vw,72px)" tabindex="-1" id="done-title">Order placed.</h1>
-      <p class="lead" style="font-size:20px">Nothing will arrive. It was yours already. Go sit in it.</p>
+      <p class="lead" style="font-size:20px">Your order is waiting at your pickup corner. It has been there the whole time.</p>
       <div style="background:var(--fog);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;justify-content:space-between;gap:16px"><span>Receipt for</span><strong>${esc(order.name)}</strong></div>
         <div style="display:flex;justify-content:space-between;gap:16px"><span>Paid with</span><strong>${esc(pay)}</strong></div>
