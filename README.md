@@ -2,7 +2,7 @@
 
 Madison Square Park, sold piece by piece by the people in it.
 
-Mad Square is an speculation by Cara Kwon. It turns a real public park into an online marketplace: every bench, tree, pigeon and patch of grass gets a price and a seller, and the sellers are the crowds who already treat each corner as their own. Nothing is actually for sale. The project isn't affiliated with Madison Square Park, its conservancy or the City of New York.
+Mad Square is a speculation by Cara Kwon. It turns a real public park into an online marketplace: every bench, tree, pigeon and patch of grass gets a price and a seller, and the sellers are the crowds who already treat each corner as their own. Nothing is actually for sale. The project isn't affiliated with Madison Square Park, its conservancy or the City of New York.
 
 ## What's on the site
 
