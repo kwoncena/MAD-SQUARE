@@ -228,6 +228,66 @@ details[open] summary .pm { transform: rotate(45deg); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+/* Full terms (fine-print.html, linked only from the bottom of Terms) */
+.full-terms { max-width: 760px; display: flex; flex-direction: column; gap: 56px; padding-top: 56px; padding-bottom: 112px; }
+.full-terms .question { margin: 0; font-family: var(--serif); font-weight: 350; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; color: var(--green); }
+.toc { list-style: none; margin: 0; padding: 0; columns: 2 280px; column-gap: 40px; font-size: 15px; }
+.toc li { break-inside: avoid; border-bottom: 1px solid var(--line); }
+.toc a { display: flex; gap: 10px; padding: 9px 0; color: var(--ink); text-decoration: none; }
+.toc a:hover { color: var(--green); text-decoration: underline; }
+.toc .n, .clause h2 .n { color: var(--stone); font-variant-numeric: tabular-nums; flex: none; }
+.toc .n { width: 22px; }
+.clause { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 24px; }
+.clause h2 { font-size: clamp(30px, 3.4vw, 40px); display: flex; gap: 14px; align-items: baseline; margin-bottom: 6px; }
+.clause h2 .n { font-size: .62em; min-width: 38px; }
+.sub { display: grid; grid-template-columns: 52px minmax(0, 1fr); margin: 0; line-height: 1.7; color: var(--ink-soft); }
+.sub > span:first-child { color: var(--stone); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: .2em; }
+.year-figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin: 4px 0 8px 52px; color: var(--ink-soft); }
+.year-figure strong { font-family: var(--serif); font-weight: 300; font-size: clamp(72px, 10vw, 128px); line-height: .9; letter-spacing: -0.04em; color: var(--green); }
+.season-swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 8px 0 0 52px; }
+.season-swatches span { height: 76px; border-radius: 12px; display: flex; align-items: flex-end; padding: 10px 12px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.season-swatches [data-s="winter"] { background: linear-gradient(160deg, #12233A, #2E4A66); color: var(--white); }
+.season-swatches [data-s="spring"] { background: linear-gradient(160deg, #FFF1F5, #F5C6D6); }
+.season-swatches [data-s="summer"] { background: linear-gradient(160deg, #F2F8EC, #BFDCC5); }
+.season-swatches [data-s="fall"] { background: linear-gradient(160deg, #FFF4E2, #F2B66D); }
+.terms-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
+.terms-table th { text-align: left; font-weight: 600; padding: 0 16px 10px 0; border-bottom: 1.5px solid var(--ink); }
+.terms-table td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
+.terms-table td:first-child { color: var(--ink); font-weight: 600; width: 30%; }
+.proposed { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.proposed > div { background: var(--fog); border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+.proposed .price { font-family: var(--serif); font-size: 28px; line-height: 1.1; color: var(--green); }
+.proposed strong { color: var(--ink); font-size: 16px; }
+.proposed .small { margin-top: 6px; }
+.defs { display: grid; grid-template-columns: 220px minmax(0, 1fr); margin: 0; font-size: 16px; line-height: 1.6; }
+.defs dt, .defs dd { margin: 0; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.defs dt { font-weight: 600; padding-right: 16px; }
+.defs dd { color: var(--ink-soft); }
+.layers { border: 1.5px solid var(--ink); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+.layers-mid { background: var(--fog); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+.layers-core { background: var(--green); color: var(--white); border-radius: 12px; padding: 26px 22px; }
+.layer-label { display: flex; flex-direction: column; gap: 2px; }
+.layer-label strong { font-family: var(--serif); font-weight: 400; font-size: 24px; }
+.layer-label span { font-size: 15px; color: var(--ink-soft); }
+.layers-core .layer-label span { color: #D3E2D7; }
+.signoff { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 36px; }
+.signature { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 44px; line-height: 1; color: var(--green); }
+@media (max-width: 640px) {
+  .full-terms { gap: 44px; padding-top: 36px; }
+  .sub { grid-template-columns: 40px minmax(0, 1fr); }
+  .year-figure, .season-swatches { margin-left: 0; }
+  .season-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .defs { grid-template-columns: 1fr; }
+  .defs dt { border-bottom: none; padding-bottom: 0; }
+  .defs dd { padding-top: 4px; }
+  .terms-table thead { display: none; }
+  .terms-table tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .terms-table td { display: block; border: none; padding: 2px 0; width: auto; }
+  .terms-table td:first-child { width: auto; margin-bottom: 4px; }
+  .terms-table td:nth-child(3) { margin-top: 6px; color: var(--ink); font-style: italic; }
+  .layers, .layers-mid { padding: 16px; }
+}
+
 /* Phones (kept last so it wins over the base rules above) */
 @media (max-width: 640px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
