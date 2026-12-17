@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The park on screen — Mad Square</title>
+<meta name="description" content="Where films and TV shows shot scenes in Madison Square Park, and what those spots sound like today.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){var s;try{s=sessionStorage.getItem('ms-season')}catch(e){}var m=new Date().getMonth();document.documentElement.dataset.season=s||([11,0,1].indexOf(m)>-1?'winter':m<=4?'spring':m<=7?'summer':'fall')})()</script>
+<style>
+  .pin { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: none; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .pin span { width: 24px; height: 24px; background: #fff; box-shadow: inset 0 0 0 2px var(--green); display: flex; align-items: center; justify-content: center; transition: width var(--quick) ease, height var(--quick) ease; }
+  .pin[aria-pressed="true"] span { width: 34px; height: 34px; background: var(--green); }
+  .pin svg { fill: var(--green); } .pin[aria-pressed="true"] svg { fill: #fff; }
+  .titles { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .titles li { display: grid; grid-template-columns: minmax(0, 2fr) 70px 100px minmax(0, 3fr); gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  @media (max-width: 700px) { .titles li { grid-template-columns: 1fr auto; } .titles li span:nth-child(3), .titles li span:nth-child(4) { grid-column: 1 / -1; } }
+</style>
+</head>
+<body data-page="screen">
+<div id="site-header"></div>
+<main class="wrap section" style="display:flex;flex-direction:column;gap:48px;padding-top:56px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px">
+    <h1 style="font-size:clamp(48px,6vw,80px)">The park on screen</h1>
+    <p class="lead" style="max-width:480px">Madison Square Park keeps getting cast as itself. Pick a pin to see what happened there, then hear what that exact spot sounds like today.</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+    <div style="flex:1 1 380px;min-width:0;max-width:500px;display:flex;flex-direction:column;gap:16px">
+      <div class="map band-fog" id="film-map" style="border-radius:22px"></div>
+      <div class="small muted" style="display:flex;gap:20px"><span style="display:flex;align-items:center;gap:8px"><span style="width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--green)"></span>Film</span><span style="display:flex;align-items:center;gap:8px"><span style="width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--green)"></span>TV series</span></div>
+    </div>
+    <article aria-live="polite" class="band-green" style="flex:1 1 420px;min-width:0;border-radius:26px;padding:clamp(28px,4vw,40px);display:flex;flex-direction:column;gap:18px">
+      <span class="small" id="film-meta" style="color:#D3E2D7"></span>
+      <h2 id="film-title" style="font-size:clamp(40px,4vw,52px)"></h2>
+      <p id="film-scene" style="margin:0;font-size:18px"></p>
+      <p class="small" id="film-where" style="margin:0;color:#D3E2D7"></p>
+      <a id="film-listen" href="sound-map.html" style="margin-top:8px;background:var(--green-deep);border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff">
+        <span style="width:48px;height:48px;border-radius:50%;background:var(--petal);display:flex;align-items:center;justify-content:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="var(--ink)" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span>
+        <span style="display:flex;flex-direction:column"><strong>Hear this spot today</strong><span class="small" style="color:#D3E2D7">Opens the sound map standing right here.</span></span>
+      </a>
+    </article>
+  </div>
+  <section style="display:flex;flex-direction:column;gap:20px" aria-labelledby="titles-title">
+    <h2 id="titles-title" style="font-size:44px">Every title on the map</h2>
+    <ul class="titles" id="titles"></ul>
+    <p class="small muted" style="margin:0">Scene notes are written by Mad Square. Locations come from published filming-location guides. Clips, lines and stills belong to the studios, so none of them play here.</p>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pages/onscreen.js"></script>
+</body>
+</html>

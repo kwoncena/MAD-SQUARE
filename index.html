@@ -1,38 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mad Square</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mad Square — Madison Square Park, for sale</title>
+<meta name="description" content="A marketplace where Madison Square Park is sold piece by piece by the crowds who use it. An art project by Cara Kwon.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){var s;try{s=sessionStorage.getItem('ms-season')}catch(e){}var m=new Date().getMonth();document.documentElement.dataset.season=s||([11,0,1].indexOf(m)>-1?'winter':m<=4?'spring':m<=7?'summer':'fall')})()</script>
 </head>
-<body>
-    <header>
-        <a href="index.html">
-            <img src="logo.png" alt="Mad Square Logo" class="logo">
-        </a>
-        <nav>
-            
-            <button onclick="showTab('marketplace')">Marketplace</button>
-            <button onclick="showTab('sudoku')">Sudoku</button>
-            <button onclick="showTab('soundmap')">Sound Map</button>
-        </nav>
-    </header>
+<body data-page="home">
 
-    <main>
-        <section id="marketplace" class="tab-content" style="display: none;">
-            <iframe src="https://kwoncena.github.io/mspmp/" frameborder="0"></iframe>
-        </section>
-    
-        
-        <section id="sudoku" class="tab-content" style="display: none;">
-            <iframe src="https://kwoncena.github.io/sudokumsp/" frameborder="0"></iframe>
-        </section>
-        <section id="soundmap" class="tab-content">
-            <iframe src="https://kwoncena.github.io/soundmapmsp/" frameborder="0"></iframe>
-        </section>
-    </main>
+<div class="intro" id="intro" hidden>
+  <button class="btn btn-outline skip" type="button" id="skip-intro">Skip</button>
+  <div class="lg" role="img" aria-label="Mad Square">
+    <div class="lg-mark">
+      <svg viewBox="-80 0 380 470" width="100%" aria-hidden="true" style="display:block;overflow:visible">
+        <clipPath id="introClip"><path d="M30 30H270V370H90L30 250Z"/></clipPath>
+        <path d="M88 312 C 50 345, 0 352, -62 452" fill="none" stroke="#0C2318" stroke-width="3" stroke-dasharray="220" style="animation: strand 500ms ease-out 1500ms both"/>
+        <path d="M30 30H270V370H90L30 250Z" fill="none" stroke="#0E4D2E" stroke-width="6" stroke-linejoin="round" stroke-dasharray="1115" style="animation: draw 1100ms cubic-bezier(.6,0,.3,1) both"/>
+        <rect x="0" y="0" width="300" height="400" fill="#0E4D2E" clip-path="url(#introClip)" style="transform-box: fill-box; transform-origin: 50% 100%; animation: fillUp 520ms cubic-bezier(.2,.8,.2,1) 1000ms both"/>
+        <circle cx="88" cy="312" r="24" fill="#F7F8F5" style="transform-box: fill-box; transform-origin: center; animation: punch 420ms cubic-bezier(.2,.8,.2,1) 1400ms both"/>
+      </svg>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="lg-word" aria-hidden="true"><span style="animation-delay:1900ms">M</span><span style="animation-delay:1950ms">a</span><span style="animation-delay:2000ms">d</span><span style="width:.26em"></span><span style="animation-delay:2080ms">S</span><span style="animation-delay:2130ms">q</span><span style="animation-delay:2180ms">u</span><span style="animation-delay:2230ms">a</span><span style="animation-delay:2280ms">r</span><span style="animation-delay:2330ms">e</span></div>
+      <div class="lg-ribbon"><i id="intro-today"></i></div>
+      <span class="muted" style="font-size:20px;animation: fade 420ms ease 3300ms both">Madison Square Park, for sale.</span>
+    </div>
+  </div>
+</div>
 
-    <script src="script.js"></script>
+<div id="site-header"></div>
+
+<main>
+  <section class="sky" aria-labelledby="hero-title">
+    <div class="sky-layer" data-s="winter"></div><div class="sky-layer" data-s="spring"></div><div class="sky-layer" data-s="summer"></div><div class="sky-layer" data-s="fall"></div>
+    <div class="wrap hero">
+      <div class="hero-copy">
+        <div class="season-switch" role="group" aria-label="Season" id="season-switch"></div>
+        <h1 id="hero-title" aria-live="polite"></h1>
+        <p class="lead" id="hero-sub"></p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="shop.html?season=now" id="hero-cta">Shop the season</a>
+          <a class="btn btn-outline" href="sound-map.html">Hear this season</a>
+        </div>
+        <p class="small" style="margin:0;color:var(--sky-soft)">Nothing here is actually for sale. Mostly.</p>
+      </div>
+      <div class="hero-art swing-in" id="hero-art"></div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="season-shelf-title">
+    <div class="section-head"><h2 id="season-shelf-title"></h2><a href="shop.html">See all listings</a></div>
+    <div class="grid" id="season-shelf"></div>
+  </section>
+
+  <section class="band-fog" aria-labelledby="corners-title">
+    <div class="wrap section" style="display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start">
+      <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:20px;max-width:420px">
+        <h2 id="corners-title">Shop by corner</h2>
+        <p class="lead">Every part of the park has its regulars, and every crowd runs its own shop.</p>
+        <div class="map" id="corner-map" style="max-width:320px"></div>
+      </div>
+      <ul class="corner-list" id="corner-list" style="flex:2 1 520px;min-width:0"></ul>
+    </div>
+  </section>
+
+  <section class="band-green" aria-labelledby="sound-title">
+    <div class="wrap section" style="display:flex;flex-wrap:wrap;gap:64px;align-items:center">
+      <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:24px">
+        <h2 id="sound-title">Hear the park before you buy it.</h2>
+        <p class="lead" id="sound-note"></p>
+        <a class="btn btn-petal" href="sound-map.html" style="align-self:flex-start">Walk the sound map</a>
+      </div>
+      <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:24px">
+        <h2 style="font-size:clamp(30px,3vw,40px)">The park on screen</h2>
+        <p class="lead">Past Lives, Spider-Man 2, I Am Legend and more filmed here. Find the exact spots, then hear what they sound like today.</p>
+        <a class="btn btn-outline" href="on-screen.html" style="align-self:flex-start;color:#fff">See where they filmed</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pages/home.js"></script>
 </body>
 </html>

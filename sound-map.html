@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound map — Mad Square</title>
+<meta name="description" content="Walk through Madison Square Park and hear each crowd get louder as you get close.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){var s;try{s=sessionStorage.getItem('ms-season')}catch(e){}var m=new Date().getMonth();document.documentElement.dataset.season=s||([11,0,1].indexOf(m)>-1?'winter':m<=4?'spring':m<=7?'summer':'fall')})()</script>
+<style>
+  .sound-page { background: var(--green); color: #fff; }
+  .sound-page a { color: var(--petal); }
+  .sound-page a.btn-petal { color: var(--ink); }
+  #map { color: #fff; }
+  @media (max-width: 760px) { .map-col { order: 2; } }
+  .pad { display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(2, 48px); gap: 6px; }
+  .pad button { border: none; border-radius: 12px; background: #1F6140; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .rec-dot { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: rgba(255,255,255,.35); pointer-events: none; }
+</style>
+</head>
+<body data-page="sound">
+<div id="site-header"></div>
+<main class="sound-page">
+  <div class="wrap section" style="display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start;padding-top:56px">
+    <div class="map-col" style="flex:1 1 400px;min-width:0;max-width:520px;display:flex;flex-direction:column;gap:20px;align-items:center">
+      <button type="button" class="map" id="map" aria-label="Map of the park. Click a spot to walk there, or use the arrow keys." aria-describedby="now-name" style="padding:0;border:none;background:transparent;cursor:crosshair;display:block"></button>
+      <div class="pad" aria-label="Walk">
+        <span></span><button type="button" data-dx="0" data-dy="-20" aria-label="Walk north"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><span></span>
+        <button type="button" data-dx="-20" data-dy="0" aria-label="Walk west"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" data-dx="0" data-dy="20" aria-label="Walk south"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button type="button" data-dx="20" data-dy="0" aria-label="Walk east"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:26px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <h1 style="font-size:clamp(44px,5vw,64px)">Walk the park</h1>
+        <p class="lead" style="color:#D3E2D7">Click anywhere on the map, or use the arrows. The closer you get to a corner, the louder its crowd. Stand between two and you will hear both. Headphones help.</p>
+      </div>
+      <button type="button" class="btn btn-petal" id="sound-toggle" aria-pressed="false" style="align-self:flex-start">Start listening</button>
+      <div style="background:var(--green-deep);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="small" style="color:#D3E2D7">Now hearing</span><span class="eq paused" id="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></div>
+        <span class="serif" id="now-name" aria-live="polite" style="font-size:40px;line-height:1.05"></span>
+        <p id="now-desc" style="margin:0;color:#D3E2D7"></p>
+        <a class="btn btn-petal" id="now-shop" href="corner.html" style="align-self:flex-start">Shop this corner</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-weight:600;font-size:15px">The mix where you are standing</span>
+        <div id="mix" style="display:flex;flex-direction:column;gap:12px"></div>
+        <p class="small" id="season-note" style="margin:4px 0 0;color:#D3E2D7"></p>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pages/soundmap.js"></script>
+</body>
+</html>

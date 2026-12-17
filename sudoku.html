@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shade Sudoku — Mad Square</title>
+<meta name="description" content="Sudoku with the colors of Madison Square Park instead of numbers.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){var s;try{s=sessionStorage.getItem('ms-season')}catch(e){}var m=new Date().getMonth();document.documentElement.dataset.season=s||([11,0,1].indexOf(m)>-1?'winter':m<=4?'spring':m<=7?'summer':'fall')})()</script>
+</head>
+<body data-page="about">
+<div id="site-header"></div>
+<main class="wrap section" style="padding-top:56px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+  <div style="flex:1 1 360px;min-width:0;max-width:460px;display:flex;flex-direction:column;gap:22px">
+    <h1 style="font-size:clamp(44px,5vw,64px)">Shade Sudoku</h1>
+    <p class="lead" style="font-size:17px">Sudoku with the park's colors instead of numbers. Every row, column and 3 by 3 square needs each shade once. Pick a shade, then tap a square to paint it.</p>
+    <div class="chips" role="group" aria-label="Palette" id="levels"></div>
+    <div class="palette" role="group" aria-label="Shades" id="palette"></div>
+    <p class="small muted" id="picked" style="margin:0" aria-live="polite"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn btn-outline" id="eraser" aria-pressed="false">Eraser</button><button type="button" class="btn btn-primary" id="new-game">New puzzle</button></div>
+    <p id="status" aria-live="polite" class="serif" style="margin:0;font-size:26px"></p>
+  </div>
+  <div style="flex:1 1 420px;min-width:0;display:flex;justify-content:center">
+    <div class="sudoku" id="board" role="group" aria-label="Shade Sudoku board"></div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pages/sudoku.js"></script>
+</body>
+</html>
