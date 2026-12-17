@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All listings — Mad Square</title>
+<meta name="description" content="Everything for sale in Madison Square Park right now, from a single fallen leaf to the fountain.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){var s;try{s=sessionStorage.getItem('ms-season')}catch(e){}var m=new Date().getMonth();document.documentElement.dataset.season=s||([11,0,1].indexOf(m)>-1?'winter':m<=4?'spring':m<=7?'summer':'fall')})()</script>
+</head>
+<body data-page="shop">
+<div id="site-header"></div>
+<main class="wrap section" style="display:flex;flex-direction:column;gap:28px;padding-top:56px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:640px">
+      <h1 style="font-size:clamp(44px,5vw,64px)">All listings</h1>
+      <p class="lead">Everything for sale in Madison Square Park right now, from a single fallen leaf to the fountain. Out-of-season pieces come back when their season does.</p>
+    </div>
+    <label class="muted" style="display:flex;align-items:center;gap:10px;font-size:15px">Sort by
+      <select id="sort"><option value="featured">In season first</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select>
+    </label>
+  </div>
+  <div class="chips" role="group" aria-label="Filter by corner" id="corner-chips"></div>
+  <div class="chips" role="group" aria-label="Filter by season"><button type="button" class="chip" id="season-only" aria-pressed="false"></button></div>
+  <p class="muted" style="margin:0;font-size:15px" id="count" aria-live="polite"></p>
+  <div class="grid" id="results"></div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pages/shop.js"></script>
+</body>
+</html>
