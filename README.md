@@ -17,6 +17,7 @@ Mad Square is a speculation by Cara Kwon. It turns a real public park into an on
 | On screen | `on-screen.html` | Spots where films and TV shows shot scenes, linked to the sound map |
 | Shade Sudoku | `sudoku.html` | Sudoku with the park's colors instead of numbers |
 | About and help | `about.html`, `shipping.html`, `returns.html`, `faq.html`, `terms.html` | The project, and the shop's policies in the brand voice |
+| Full terms of sale | `fine-print.html` | The full speculative design brief, set as fine print. Linked only from the last line of `terms.html` |
 
 ## Changing things
 
