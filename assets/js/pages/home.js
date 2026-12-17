@@ -12,10 +12,11 @@
     document.getElementById('intro-today').style.left = Math.min(99.5, (t - start) / 86400000 / 365 * 100).toFixed(1) + '%';
     intro.hidden = false;
     document.body.style.overflow = 'hidden';
+    // Counted as seen as soon as it starts, so leaving or refreshing mid-way never replays it.
+    try { sessionStorage.setItem('ms-intro', '1'); } catch (e) { /* fine */ }
     const finish = () => {
       intro.classList.add('done');
       document.body.style.overflow = '';
-      try { sessionStorage.setItem('ms-intro', '1'); } catch (e) { /* fine */ }
       setTimeout(() => { intro.hidden = true; }, 520);
     };
     const timer = setTimeout(finish, 4300);

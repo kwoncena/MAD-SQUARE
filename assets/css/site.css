@@ -28,6 +28,8 @@ html[data-season="summer"] { --sky-from: #F2F8EC; --sky-to: #BFDCC5; --sky-ink: 
 html[data-season="fall"]   { --sky-from: #FFF4E2; --sky-to: #F2B66D; --sky-ink: #0C2318; --sky-soft: #33463B; --sky-tag: #FFFFFF; --sky-ring: transparent; }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* Anything marked hidden stays hidden, even if a class gives it a display. */
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; }
 img { max-width: 100%; display: block; }
