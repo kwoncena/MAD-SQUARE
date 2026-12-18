@@ -30,6 +30,8 @@ Almost everything the site says or sells lives in one file: `assets/js/data.js`.
 
 Colors, type and motion live in `assets/css/site.css`. The logo files are in `assets/brand/`.
 
+After changing a file in `assets/css` or `assets/js`, change the `?v=` number at the end of its links in the pages (any new value works, like today's date). Browsers keep their copy of these files for up to 10 minutes; a new number makes them fetch the new one right away.
+
 ## Running it
 
 It's a plain website with no build step. Open `index.html`, or serve the folder (for example `python3 -m http.server`) so the recordings load. GitHub Pages can publish it straight from the main branch.
