@@ -78,11 +78,27 @@
     const r = map.getBoundingClientRect();
     walkTo((e.clientX - r.left) / r.width * 300, (e.clientY - r.top) / r.height * 400);
   });
-  map.addEventListener('keydown', (e) => {
-    const d = { ArrowUp: [0, -20], ArrowDown: [0, 20], ArrowLeft: [-20, 0], ArrowRight: [20, 0] }[e.key];
-    if (d) { e.preventDefault(); walkTo(pos.x + d[0], pos.y + d[1]); }
+  // Walking: the on-screen keys, the arrow keys and W A S D all do the same thing, anywhere on the page.
+  const STEP = { up: [0, -20], down: [0, 20], left: [-20, 0], right: [20, 0] };
+  const KEYS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', a: 'left', s: 'down', d: 'right' };
+  const step = (dir) => walkTo(pos.x + STEP[dir][0], pos.y + STEP[dir][1]);
+  const capFor = (key) => document.querySelector(`.key[data-key="${key}"]`);
+  document.querySelectorAll('.key').forEach((b) => b.addEventListener('click', () => step(b.dataset.dir)));
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (!KEYS[key]) return;
+    e.preventDefault();
+    step(KEYS[key]);
+    const cap = capFor(key);
+    if (cap) cap.classList.add('down');
   });
-  document.querySelectorAll('.pad button').forEach((b) => b.addEventListener('click', () => walkTo(pos.x + Number(b.dataset.dx), pos.y + Number(b.dataset.dy))));
+  document.addEventListener('keyup', (e) => {
+    const cap = capFor(e.key.length === 1 ? e.key.toLowerCase() : e.key);
+    if (cap) cap.classList.remove('down');
+  });
+  window.addEventListener('blur', () => document.querySelectorAll('.key.down').forEach((c) => c.classList.remove('down')));
 
   const toggle = document.getElementById('sound-toggle');
   toggle.addEventListener('click', () => {
