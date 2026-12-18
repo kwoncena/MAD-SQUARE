@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=20261218b">
 <script>(function(){var s;try{s=sessionStorage.getItem('ms-season')}catch(e){}var m=new Date().getMonth();document.documentElement.dataset.season=s||([11,0,1].indexOf(m)>-1?'winter':m<=4?'spring':m<=7?'summer':'fall')})()</script>
 <style>
   .sound-page { background: var(--green); color: #fff; }
@@ -22,10 +22,9 @@
   .key { border: none; border-radius: 10px; background: #1F6140; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font: 600 17px var(--sans); box-shadow: 0 4px 0 #082F1B; transition: transform 80ms ease, box-shadow 80ms ease, background 80ms ease; }
   .key:hover { background: #26704B; }
   .key:active, .key.down { transform: translateY(3px); box-shadow: 0 1px 0 #082F1B; background: var(--petal); color: var(--ink); }
-  .keys-or { font-size: 15px; color: #D3E2D7; }
   .keys-hint { margin: 0; font-size: 14px; color: #D3E2D7; text-align: center; }
   .hint-touch { display: none; }
-  @media (hover: none) and (pointer: coarse) { .keyset-letters, .keys-or, .hint-keys { display: none; } .hint-touch { display: inline; } }
+  @media (hover: none) and (pointer: coarse) { .hint-keys { display: none; } .hint-touch { display: inline; } }
   .rec-dot { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: rgba(255,255,255,.35); pointer-events: none; }
 </style>
 </head>
@@ -36,9 +35,7 @@
     <div class="map-col" style="flex:1 1 400px;min-width:0;max-width:520px;display:flex;flex-direction:column;gap:20px;align-items:center">
       <button type="button" class="map" id="map" aria-label="Map of the park. Click a spot to walk there, or use the arrow keys or W A S D." aria-describedby="now-name" style="padding:0;border:none;background:transparent;cursor:crosshair;display:block"></button>
       <div class="keys">
-        <div class="keyset" role="group" aria-label="Arrow keys"><span></span><button type="button" class="key" data-dir="up" data-key="ArrowUp" aria-label="Walk north, up arrow key" aria-keyshortcuts="ArrowUp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><span></span><button type="button" class="key" data-dir="left" data-key="ArrowLeft" aria-label="Walk west, left arrow key" aria-keyshortcuts="ArrowLeft"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="key" data-dir="down" data-key="ArrowDown" aria-label="Walk south, down arrow key" aria-keyshortcuts="ArrowDown"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="key" data-dir="right" data-key="ArrowRight" aria-label="Walk east, right arrow key" aria-keyshortcuts="ArrowRight"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
-        <span class="keys-or" aria-hidden="true">or</span>
-        <div class="keyset keyset-letters" role="group" aria-label="W A S D keys"><span></span><button type="button" class="key" data-dir="up" data-key="w" aria-label="Walk north, W key" aria-keyshortcuts="W">W</button><span></span><button type="button" class="key" data-dir="left" data-key="a" aria-label="Walk west, A key" aria-keyshortcuts="A">A</button><button type="button" class="key" data-dir="down" data-key="s" aria-label="Walk south, S key" aria-keyshortcuts="S">S</button><button type="button" class="key" data-dir="right" data-key="d" aria-label="Walk east, D key" aria-keyshortcuts="D">D</button></div>
+        <div class="keyset" role="group" aria-label="Walk"><span></span><button type="button" class="key" data-dir="up" data-key="ArrowUp" aria-label="Walk north" aria-keyshortcuts="ArrowUp W"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><span></span><button type="button" class="key" data-dir="left" data-key="ArrowLeft" aria-label="Walk west" aria-keyshortcuts="ArrowLeft A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="key" data-dir="down" data-key="ArrowDown" aria-label="Walk south" aria-keyshortcuts="ArrowDown S"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="key" data-dir="right" data-key="ArrowRight" aria-label="Walk east" aria-keyshortcuts="ArrowRight D"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
       </div>
       <p class="keys-hint"><span class="hint-keys">Walk with your arrow keys or W A S D, or click the keys.</span><span class="hint-touch">Tap the arrows to walk.</span></p>
     </div>
@@ -63,8 +60,8 @@
   </div>
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/site.js"></script>
-<script src="assets/js/pages/soundmap.js"></script>
+<script src="assets/js/data.js?v=20261218b"></script>
+<script src="assets/js/site.js?v=20261218b"></script>
+<script src="assets/js/pages/soundmap.js?v=20261218b"></script>
 </body>
 </html>

@@ -80,23 +80,25 @@
   });
   // Walking: the on-screen keys, the arrow keys and W A S D all do the same thing, anywhere on the page.
   const STEP = { up: [0, -20], down: [0, 20], left: [-20, 0], right: [20, 0] };
-  const KEYS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', a: 'left', s: 'down', d: 'right' };
+  // Keys are read by where they sit on the keyboard (e.code), so W A S D works on any layout or input language.
+  const KEYS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyA: 'left', KeyS: 'down', KeyD: 'right' };
+  const BY_LETTER = { w: 'up', a: 'left', s: 'down', d: 'right', arrowup: 'up', arrowdown: 'down', arrowleft: 'left', arrowright: 'right' };
+  const dirOf = (e) => KEYS[e.code] || BY_LETTER[(e.key || '').toLowerCase()];
   const step = (dir) => walkTo(pos.x + STEP[dir][0], pos.y + STEP[dir][1]);
-  const capFor = (key) => document.querySelector(`.key[data-key="${key}"]`);
+  const capFor = (dir) => document.querySelector(`.key[data-dir="${dir}"]`);
   document.querySelectorAll('.key').forEach((b) => b.addEventListener('click', () => step(b.dataset.dir)));
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
-    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    if (!KEYS[key]) return;
+    const dir = dirOf(e);
+    if (!dir) return;
     e.preventDefault();
-    step(KEYS[key]);
-    const cap = capFor(key);
-    if (cap) cap.classList.add('down');
+    step(dir);
+    capFor(dir).classList.add('down');
   });
   document.addEventListener('keyup', (e) => {
-    const cap = capFor(e.key.length === 1 ? e.key.toLowerCase() : e.key);
-    if (cap) cap.classList.remove('down');
+    const dir = dirOf(e);
+    if (dir) capFor(dir).classList.remove('down');
   });
   window.addEventListener('blur', () => document.querySelectorAll('.key.down').forEach((c) => c.classList.remove('down')));
 
